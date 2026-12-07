@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HanoiVerse — Không gian khám phá văn hóa Hà Nội cho sinh viên</title>
+  <meta name="description" content="HanoiVerse — Chạm vào Nghìn Năm, Khám phá Hà Nội theo cách của bạn. Nền tảng văn hóa số, ẩm thực, bản đồ tương tác, trò chơi giải mã và dự trù chi phí dành cho sinh viên." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="HanoiVerse Home">
+        <img src="assets/logo.svg" alt="Logo HanoiVerse" class="brand-logo" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brand_name">HanoiVerse</span>
+          <span class="brand-tagline-mini" data-i18n="brand_short_sub">Di sản số Hà Nội</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <a href="#team" class="nav-link" data-i18n="nav_team">Thành viên</a>
+        <a href="#video-showcase" class="nav-link" data-i18n="nav_video">Video</a>
+        <a href="#library" class="nav-link" data-i18n="nav_library">Thư viện</a>
+        <a href="#food-map" class="nav-link" data-i18n="nav_food_short">Ẩm thực</a>
+        <a href="#interactive" class="nav-link" data-i18n="nav_experience">Trải nghiệm</a>
+        <a href="#events" class="nav-link" data-i18n="nav_events">Sự kiện</a>
+        <div class="nav-more" id="navMore">
+          <button type="button" class="nav-more-btn" id="navMoreBtn" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_more">Thêm</span> <span class="caret">▾</span>
+          </button>
+          <div class="nav-dropdown" id="navDropdown">
+            <a href="#benefits" class="nav-link" data-i18n="nav_about">Mục tiêu &amp; Lợi ích</a>
+            <a href="#personalizer" class="nav-link" data-i18n="nav_personalize">Cá nhân hóa</a>
+            <a href="#collections" class="nav-link" data-i18n="nav_collections">Bộ sưu tập</a>
+            <a href="#budget" class="nav-link" data-i18n="nav_budget">Dự trù chi phí</a>
+            <a href="#checkin-corner" class="nav-link" data-i18n="nav_checkin">Góc Check-in</a>
+            <a href="#reviews" class="nav-link" data-i18n="nav_reviews">Đánh giá</a>
+            <a href="#contact" class="nav-link" data-i18n="nav_contact">Liên hệ</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Chuyển ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm header-auth-btn" id="authTriggerBtn">
+          <span id="authTriggerLabel" data-i18n="nav_login">Đăng nhập</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Mở menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION: OVERSIZED LOGO + WEBSITE NAME + SLOGAN (Rubric 2) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill" data-i18n="hero_badge">Nền tảng văn hóa số dành riêng cho sinh viên</div>
+
+          <div class="hero-brand-spotlight">
+            <img src="assets/logo.svg" alt="Biểu tượng Khuê Văn Các HanoiVerse" class="hero-logo-large" width="104" height="104" />
+            <div class="hero-brand-titles">
+              <h1 class="hero-brand-name" data-i18n="brand_name">HanoiVerse</h1>
+              <p class="hero-brand-sub" data-i18n="brand_subtitle">Không gian khám phá văn hóa Hà Nội dành cho sinh viên</p>
+            </div>
+          </div>
+
+          <div class="hero-slogan-banner">
+            <span class="slogan-kicker">SLOGAN</span>
+            <p class="hero-slogan-text" data-i18n="brand_slogan">“Chạm vào Nghìn Năm — Khám phá Hà Nội theo cách của bạn”</p>
+          </div>
+
+          <p class="hero-lead" data-i18n="hero_desc">
+            Tích hợp thư viện di sản 6 chủ đề, không gian ẩm thực đường phố, bản đồ tương tác, trò chơi giải mã bí ẩn, hộ chiếu check-in QR/GPS và công cụ dự trù chi phí sinh viên.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#personalizer" class="btn btn-primary btn-lg" data-i18n="hero_cta_explore">Bắt đầu khám phá</a>
+            <a href="#video-showcase" class="btn btn-secondary btn-lg" data-i18n="hero_cta_video">Xem video giới thiệu</a>
+            <a href="#activity-register" class="btn btn-outline btn-lg" data-i18n="hero_cta_register">Đăng ký tham gia hoạt động</a>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="stat-pill"><strong>15+</strong> <span data-i18n="hero_stat_1">Tính năng tương tác</span></div>
+            <div class="stat-pill"><strong>6</strong> <span data-i18n="hero_stat_2">Danh mục văn hóa</span></div>
+            <div class="stat-pill"><strong>100%</strong> <span data-i18n="hero_stat_3">Thân thiện sinh viên</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual-frame">
+          <div class="hero-photo-card">
+            <img src="assets/images/hero-hanoi.png" alt="Hồ Hoàn Kiếm và Cầu Thê Húc Hà Nội" class="hero-main-img" />
+            <div class="hero-float-card">
+              <div class="float-badge-dot"></div>
+              <div>
+                <div class="float-title">Hộ chiếu Hà Nội của bạn</div>
+                <div class="float-sub" id="heroLiveProgress">Đã khám phá 0/12 di sản · 0 điểm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TEAM SECTION AT THE TOP ("Ở trang đầu, giới thiệu các thành viên") -->
+    <section class="section section-tinted" id="team">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="team_eyebrow">Đội ngũ thực hiện dự án</span>
+          <h2 data-i18n="team_title">Những người trẻ kiến tạo HanoiVerse</h2>
+          <p class="section-lead" data-i18n="team_lead">
+            7 thành viên cùng chung niềm đam mê bảo tồn di sản Thăng Long và ứng dụng công nghệ số vào trải nghiệm văn hóa dành cho sinh viên.
+          </p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. MISSION & BENEFICIARIES (Rubric 1 & 3) -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="benefits_eyebrow">Mục tiêu &amp; Giá trị cốt lõi</span>
+          <h2 data-i18n="benefits_title">Vì sao HanoiVerse đồng hành cùng bạn?</h2>
+          <p class="section-lead" data-i18n="benefits_lead">
+            Không chỉ cung cấp thông tin có hệ thống, HanoiVerse biến mỗi chuyến đi bộ cuối tuần hay buổi tìm hiểu lịch sử thành một hành trình chủ động, sống động và tiết kiệm.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🎓</div>
+            <h3 data-i18n="benefit_1_title">Sinh viên đại học trên cả nước</h3>
+            <p data-i18n="benefit_1_desc">Tiếp cận nguồn tư liệu văn hóa Hà Nội chọn lọc, trực quan, dễ hiểu; cá nhân hóa lịch trình theo tâm trạng và ngân sách sinh viên.</p>
+            <ul class="mini-list">
+              <li>Gợi ý điểm tham quan miễn phí &amp; vé giảm giá SV</li>
+              <li>Tích điểm, mở khóa huy hiệu &amp; hộ chiếu số</li>
+            </ul>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">🏛️</div>
+            <h3 data-i18n="benefit_2_title">Cơ sở giáo dục &amp; CLB sinh viên</h3>
+            <p data-i18n="benefit_2_desc">Có thêm kho học liệu số, bản đồ chuyên đề và thử thách thực địa phục vụ hoạt động ngoại khóa, nghiên cứu và giao lưu văn hóa.</p>
+            <ul class="mini-list">
+              <li>Bộ sưu tập theo chủ đề dùng ngay cho thuyết trình</li>
+              <li>Trò chơi Mystery Hanoi &amp; Quiz kiến thức tập thể</li>
+            </ul>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">🗺️</div>
+            <h3 data-i18n="benefit_3_title">Đơn vị văn hóa – du lịch</h3>
+            <p data-i18n="benefit_3_desc">Mở rộng kênh truyền thông số hiện đại để quảng bá di tích, làng nghề, triển lãm và ẩm thực đặc trưng đến thế hệ Gen Z.</p>
+            <ul class="mini-list">
+              <li>Lịch sự kiện văn hóa, workshop &amp; triển lãm</li>
+              <li>Check-in QR/GPS kéo lưu lượng tham quan thực tế</li>
+            </ul>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon">🏮</div>
+            <h3 data-i18n="benefit_4_title">Cộng đồng địa phương &amp; Người yêu Hà Nội</h3>
+            <p data-i18n="benefit_4_desc">Cùng lan tỏa những câu chuyện ký ức phố cổ, nghề truyền thống và góc nhìn chân thực về đời sống Thủ đô.</p>
+            <ul class="mini-list">
+              <li>Góc sinh viên chia sẻ ảnh &amp; bài viết check-in</li>
+              <li>Song ngữ Việt – Anh mở rộng lan tỏa quốc tế</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROMOTIONAL VIDEO SECTION (Rubric 4) -->
+    <section class="section section-dark-heritage" id="video-showcase">
+      <div class="container">
+        <div class="section-header light" data-reveal>
+          <span class="eyebrow gold" data-i18n="video_eyebrow">Video Giới thiệu Dự án</span>
+          <h2 data-i18n="video_title">Hành trình chạm vào di sản Thủ đô</h2>
+          <p class="section-lead" data-i18n="video_lead">
+            Khám phá nhanh không gian HanoiVerse từ thư viện di sản, bản đồ ẩm thực đến trải nghiệm tương tác thực địa và đội ngũ phát triển.
+          </p>
+        </div>
+
+        <div class="video-player-shell" data-reveal>
+          <video id="promoVideo" controls playsinline preload="metadata" poster="assets/images/video-poster.jpg">
+            <source src="assets/video/hanoiverse-intro.mp4" type="video/mp4" />
+            Trình duyệt của bạn chưa hỗ trợ phát video MP4.
+          </video>
+
+          <div class="video-chapters" aria-label="Mốc nội dung video">
+            <button type="button" class="chapter-btn active" data-seek="0">0:00 Logo &amp; Slogan</button>
+            <button type="button" class="chapter-btn" data-seek="7">0:07 Thư viện 6 chủ đề</button>
+            <button type="button" class="chapter-btn" data-seek="14">0:14 Ẩm thực Hà Nội</button>
+            <button type="button" class="chapter-btn" data-seek="21">0:21 Tương tác &amp; QR/GPS</button>
+            <button type="button" class="chapter-btn" data-seek="29">0:29 Đội ngũ 7 thành viên</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERSONALIZED JOURNEY (Feature 6) -->
+    <section class="section" id="personalizer">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="pers_eyebrow">Cá nhân hóa hành trình</span>
+          <h2 data-i18n="pers_title">Bạn muốn khám phá Hà Nội theo cách nào hôm nay?</h2>
+          <p class="section-lead" data-i18n="pers_lead">
+            Chọn chủ đề yêu thích và tâm trạng hiện tại để HanoiVerse gợi ý những điểm đến, món ăn và câu chuyện văn hóa bạn chưa từng khám phá.
+          </p>
+        </div>
+
+        <div class="personalizer-box" data-reveal>
+          <div class="pers-controls">
+            <div class="pers-group">
+              <h3 data-i18n="pers_interests_label">1. Lĩnh vực bạn quan tâm</h3>
+              <div class="chip-grid" id="interestChips">
+                <button type="button" class="chip active" data-cat="heritage">Di tích – Danh thắng</button>
+                <button type="button" class="chip active" data-cat="history">Lịch sử Hà Nội</button>
+                <button type="button" class="chip" data-cat="crafts">Làng nghề</button>
+                <button type="button" class="chip" data-cat="architecture">Kiến trúc</button>
+                <button type="button" class="chip" data-cat="arts">Nghệ thuật truyền thống</button>
+                <button type="button" class="chip" data-cat="lifestyle">Đời sống văn hóa</button>
+              </div>
+            </div>
+
+            <div class="pers-group">
+              <h3 data-i18n="pers_mood_label">2. Tâm trạng khám phá hôm nay</h3>
+              <div class="mood-grid" id="moodGrid">
+                <button type="button" class="mood-card active" data-mood="old-hanoi">
+                  <span class="mood-emoji">📜</span>
+                  <strong>Khám phá Hà Nội xưa</strong>
+                  <small>Hoài niệm 36 phố phường &amp; triều đại</small>
+                </button>
+                <button type="button" class="mood-card" data-mood="quiet">
+                  <span class="mood-emoji">🌿</span>
+                  <strong>Muốn tìm nơi yên tĩnh</strong>
+                  <small>Mặt hồ xanh mát, chùa cổ &amp; góc đọc sách</small>
+                </button>
+                <button type="button" class="mood-card" data-mood="local-culture">
+                  <span class="mood-emoji">🎨</span>
+                  <strong>Trải nghiệm văn hóa địa phương</strong>
+                  <small>Làng nghề, trà chanh, diễn xướng dân gian</small>
+                </button>
+                <button type="button" class="mood-card" data-mood="food-tour">
+                  <span class="mood-emoji">🍜</span>
+                  <strong>Food tour sinh viên</strong>
+                  <small>Phố ẩm thực ngon – bổ – hợp túi tiền</small>
+                </button>
+              </div>
+            </div>
+
+            <label class="toggle-check">
+              <input type="checkbox" id="unseenOnlyToggle" />
+              <span data-i18n="pers_unseen_only">Chỉ ưu tiên gợi ý nội dung mình chưa khám phá</span>
+            </label>
+          </div>
+
+          <div class="pers-results">
+            <div class="pers-results-head">
+              <h3>Gợi ý dành riêng cho bạn</h3>
+              <span class="badge-soft" id="persCountBadge">4 gợi ý phù hợp</span>
+            </div>
+            <div class="rec-grid" id="recommendationGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DIGITAL CULTURAL LIBRARY - 6 CATEGORIES (Features 1 & 8) -->
+    <section class="section section-tinted" id="library">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="lib_eyebrow">Thư viện văn hóa số</span>
+          <h2 data-i18n="lib_title">6 Danh mục Di sản &amp; Đời sống Hà Nội</h2>
+          <p class="section-lead" data-i18n="lib_lead">
+            Tra cứu bài viết, tư liệu hình ảnh, câu chuyện lịch sử và thông tin tham quan theo chủ đề, quận/huyện và thời kỳ.
+          </p>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="cat-tabs" id="libraryCatTabs" role="tablist"></div>
+          <div class="filter-row">
+            <input type="search" id="libSearchInput" class="input-field" placeholder="Tìm di tích, làng nghề, phố cổ, nghệ thuật..." data-i18n-ph="lib_search_ph" />
+            <select id="libDistrictSelect" class="input-field">
+              <option value="all">Tất cả khu vực</option>
+              <option value="Hoàn Kiếm">Quận Hoàn Kiếm</option>
+              <option value="Ba Đình">Quận Ba Đình</option>
+              <option value="Đống Đa">Quận Đống Đa</option>
+              <option value="Tây Hồ">Quận Tây Hồ</option>
+              <option value="Gia Lâm">Huyện Gia Lâm</option>
+              <option value="Hà Đông">Quận Hà Đông</option>
+            </select>
+            <select id="libEraSelect" class="input-field">
+              <option value="all">Mọi thời kỳ lịch sử</option>
+              <option value="Lý – Trần (1010–1400)">Lý – Trần (1010–1400)</option>
+              <option value="Lê – Nguyễn (1428–1945)">Lê – Nguyễn (1428–1945)</option>
+              <option value="Cận đại (1858–1945)">Cận đại (1858–1945)</option>
+              <option value="Đương đại (1945–nay)">Đương đại (1945–nay)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="article-grid" id="libraryGrid"></div>
+        <div class="section-more-wrap" id="libraryMoreWrap">
+          <button type="button" class="btn btn-outline" id="toggleLibraryMoreBtn">Xem tất cả 12 bài viết ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CULTURAL COLLECTIONS (Feature 9) -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="col_eyebrow">Cultural Collections</span>
+          <h2 data-i18n="col_title">Bộ sưu tập Văn hóa theo Chủ đề</h2>
+          <p class="section-lead" data-i18n="col_lead">
+            Khám phá lần lượt từng điểm dừng trong bộ sưu tập và theo dõi tiến độ hoàn thành hành trình của riêng bạn.
+          </p>
+        </div>
+
+        <div class="collections-grid" id="collectionsGrid"></div>
+        <div class="collection-drawer hidden" id="collectionDrawer"></div>
+      </div>
+    </section>
+
+    <!-- 8. CULINARY SPACE & UNIFIED INTERACTIVE MAP (Features 2 & 5) -->
+    <section class="section section-tinted" id="food-map">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="food_eyebrow">Không gian khám phá ẩm thực &amp; Bản đồ số</span>
+          <h2 data-i18n="food_title">Hương vị Hà Thành &amp; Bản đồ Tương tác Tổng hợp</h2>
+          <p class="section-lead" data-i18n="food_lead">
+            Từ bát phở sáng phố cổ đến chén cà phê trứng đậm đà — kết hợp bản đồ số đánh dấu di tích, làng nghề, kiến trúc và quán ngon chuẩn vị sinh viên.
+          </p>
+        </div>
+
+        <div class="food-filter-bar" id="foodFilterBar">
+          <button type="button" class="chip active" data-food-tag="all">Tất cả món đặc trưng</button>
+          <button type="button" class="chip" data-food-tag="must-try">Món ăn nhất định phải thử</button>
+          <button type="button" class="chip" data-food-tag="street-food">Ẩm thực đường phố</button>
+          <button type="button" class="chip" data-food-tag="traditional">Món ăn truyền thống</button>
+        </div>
+
+        <div class="food-grid" id="foodGrid"></div>
+
+        <!-- Unified Google Maps -->
+        <div class="map-panel" id="unified-map" data-reveal>
+          <div class="map-panel-head">
+            <div>
+              <h3>Bản đồ Google Maps Tương tác Hà Nội</h3>
+              <p>Đánh dấu chính xác 14 di tích, làng nghề, công trình kiến trúc &amp; địa điểm ẩm thực nổi tiếng tại Hà Nội.</p>
+            </div>
+            <div class="map-layer-toggles" id="mapLayerToggles">
+              <button type="button" class="chip active" data-layer="all">Tất cả (14)</button>
+              <button type="button" class="chip" data-layer="heritage">Di tích</button>
+              <button type="button" class="chip" data-layer="food">Ẩm thực</button>
+              <button type="button" class="chip" data-layer="craft">Làng nghề</button>
+              <button type="button" class="chip" data-layer="architecture">Kiến trúc</button>
+            </div>
+          </div>
+
+          <div class="map-toolbar-row">
+            <div class="map-mode-switch" id="mapModeSwitch" role="group" aria-label="Chế độ xem Google Maps">
+              <button type="button" class="chip active" data-map-mode="multi">📍 Bản đồ Google (14 ghim)</button>
+              <button type="button" class="chip" data-map-mode="embed">🗺️ Google Maps gốc</button>
+            </div>
+            <div class="map-utility-btns">
+              <button type="button" class="chip" id="mapTileToggle" data-tile="road">🛰️ Chế độ Vệ tinh</button>
+              <button type="button" class="chip" id="mapResetBoundsBtn">↺ Toàn cảnh Hà Nội</button>
+            </div>
+          </div>
+
+          <div class="map-workspace">
+            <div class="map-stage">
+              <div id="googleInteractiveMap" class="google-map-canvas" aria-label="Bản đồ Google Maps tương tác Hà Nội"></div>
+              <div id="googleEmbedWrap" class="google-embed-wrap hidden">
+                <iframe
+                  id="googleEmbedFrame"
+                  title="Google Maps Hà Nội"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="map-sidebar">
+              <aside class="map-inspector" id="mapInspector">
+                <span class="badge-soft">Chọn một ghim trên bản đồ</span>
+                <h4>Khám phá tọa độ di sản &amp; ẩm thực</h4>
+                <p>Nhấn vào ghim bất kỳ trên Google Maps để xem địa chỉ, mở hồ sơ chi tiết hoặc chỉ đường trực tiếp.</p>
+              </aside>
+
+              <div class="map-places-box">
+                <div class="map-places-head">
+                  <strong>Địa điểm đã đánh dấu</strong>
+                  <span class="badge-soft" id="mapFilteredCount">14 điểm</span>
+                </div>
+                <div class="map-places-list" id="mapPlacesList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. INTERACTIVE GAMIFICATION HUB (Features 3, 10, 12, 15) -->
+    <section class="section" id="interactive">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="exp_eyebrow">Trải nghiệm tương tác &amp; Gamification</span>
+          <h2 data-i18n="exp_title">Vừa chơi vừa khám phá — Tích điểm &amp; Mở khóa Hộ chiếu Hà Nội</h2>
+          <p class="section-lead" data-i18n="exp_lead">
+            Giải mã Mystery Hanoi, trả lời Quiz văn hóa, hoàn thành Săn tìm kho báu và Check-in QR/GPS tại điểm đến thực địa.
+          </p>
+        </div>
+
+        <div class="gamify-status-bar" data-reveal>
+          <div class="gamify-stat">
+            <span class="g-label">Điểm văn hóa</span>
+            <strong class="g-value" id="userPointsVal">0</strong>
+          </div>
+          <div class="gamify-stat">
+            <span class="g-label">Huy hiệu đã mở</span>
+            <strong class="g-value" id="userBadgesCount">0</strong>
+          </div>
+          <div class="gamify-stat">
+            <span class="g-label">Dấu mộc Hộ chiếu</span>
+            <strong class="g-value" id="userStampsCount">0/6</strong>
+          </div>
+          <div class="gamify-badges-inline" id="unlockedBadgesList"></div>
+        </div>
+
+        <div class="exp-tabs" role="tablist">
+          <button type="button" class="exp-tab active" data-exp-tab="mystery">🔎 Mystery Hanoi (Giải mã)</button>
+          <button type="button" class="exp-tab" data-exp-tab="quiz">🧠 Quiz Văn hóa</button>
+          <button type="button" class="exp-tab" data-exp-tab="treasure">🏴‍☠️ Săn tìm Kho báu</button>
+          <button type="button" class="exp-tab" data-exp-tab="passport">📲 Check-in QR/GPS &amp; Hộ chiếu</button>
+        </div>
+
+        <div class="exp-panel" id="expPanel"></div>
+      </div>
+    </section>
+
+    <!-- 10. STUDENT BUDGET ESTIMATOR (Feature 7) -->
+    <section class="section section-tinted" id="budget">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="budget_eyebrow">Công cụ dự trù chi phí</span>
+          <h2 data-i18n="budget_title">Lập kế hoạch khám phá Hà Nội chuẩn ví sinh viên</h2>
+          <p class="section-lead" data-i18n="budget_lead">
+            Điều chỉnh ngân sách dự kiến để xem phân bổ chi tiêu ăn uống – tham quan – di chuyển và danh sách địa điểm miễn phí, tiết kiệm.
+          </p>
+        </div>
+
+        <div class="budget-layout" data-reveal>
+          <div class="budget-controls card-surface">
+            <div class="form-group">
+              <label for="budgetAmountRange">Ngân sách dự kiến: <strong id="budgetAmountDisplay">200.000đ</strong></label>
+              <input type="range" id="budgetAmountRange" min="50000" max="1000000" step="25000" value="200000" />
+              <div class="range-marks"><span>50k</span><span>250k</span><span>500k</span><span>1 triệu</span></div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="budgetDuration">Thời lượng chuyến đi</label>
+                <select id="budgetDuration" class="input-field">
+                  <option value="half">Nửa ngày (Buổi sáng / chiều)</option>
+                  <option value="full" selected>1 ngày trọn vẹn</option>
+                  <option value="weekend">Cuối tuần (2 ngày)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budgetTransport">Phương tiện di chuyển</label>
+                <select id="budgetTransport" class="input-field">
+                  <option value="walk-bus" selected>Đi bộ + Xe buýt / Metro (Siêu tiết kiệm)</option>
+                  <option value="bike">Xe đạp công cộng / Xe máy cá nhân</option>
+                  <option value="ride">Xe ôm công nghệ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="budget-breakdown" id="budgetBreakdown"></div>
+          </div>
+
+          <div class="budget-plans card-surface">
+            <h3>So sánh 3 Phương án Trải nghiệm &amp; Điểm Miễn phí</h3>
+            <div class="budget-compare-grid" id="budgetCompareGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. HANOI CHECK-IN GALLERY & STUDENT CORNER (Features 5 & 13) -->
+    <section class="section" id="checkin-corner">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="checkin_eyebrow">Hanoi Check-in &amp; Góc Sinh viên</span>
+          <h2 data-i18n="checkin_title">Lưu giữ “Hành trình khám phá Hà Nội của tôi”</h2>
+          <p class="section-lead" data-i18n="checkin_lead">
+            Chia sẻ ảnh check-in tại di tích, quán ăn quen và đóng góp góc nhìn sinh viên vào bộ sưu tập cộng đồng.
+          </p>
+        </div>
+
+        <div class="checkin-toolbar">
+          <div class="chip-grid" id="checkinFilterChips">
+            <button type="button" class="chip active" data-place="all">Tất cả địa điểm</button>
+            <button type="button" class="chip" data-place="mine">Hành trình của tôi</button>
+            <button type="button" class="chip" data-place="van-mieu">Văn Miếu</button>
+            <button type="button" class="chip" data-place="ho-guom">Hồ Gươm</button>
+            <button type="button" class="chip" data-place="bat-trang">Bát Tràng</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="toggleCheckinFormBtn">+ Đăng ảnh / Bài viết Sinh viên</button>
+        </div>
+
+        <form class="checkin-form card-surface hidden" id="checkinPostForm">
+          <h3>Chia sẻ khoảnh khắc văn hóa của bạn</h3>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkAuthor">Tên bạn &amp; Trường</label>
+              <input type="text" id="chkAuthor" class="input-field" placeholder="VD: Ngọc Mai · ĐH Kinh tế Quốc dân" required />
+            </div>
+            <div class="form-group">
+              <label for="chkPlace">Địa điểm check-in</label>
+              <select id="chkPlace" class="input-field">
+                <option value="van-mieu">Văn Miếu – Quốc Tử Giám</option>
+                <option value="ho-guom">Hồ Hoàn Kiếm</option>
+                <option value="bat-trang">Làng gốm Bát Tràng</option>
+                <option value="36-pho-phuong">36 Phố Phường</option>
+                <option value="ca-phe-trung">Phố Cổ – Cà phê Giảng</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="chkCaption">Cảm nhận / Câu chuyện văn hóa của bạn</label>
+            <textarea id="chkCaption" rows="3" class="input-field" placeholder="Chia sẻ kỷ niệm hoặc mẹo hay dành cho các bạn sinh viên khác..." required></textarea>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkFile">Tải ảnh từ máy (tùy chọn)</label>
+              <input type="file" id="chkFile" accept="image/*" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label for="chkPreset">Hoặc chọn khung ảnh gợi ý</label>
+              <select id="chkPreset" class="input-field">
+                <option value="assets/images/hero-hanoi.png">Hồ Hoàn Kiếm hoàng hôn</option>
+                <option value="assets/images/culture-heritage.png">Khuê Văn Các – Văn Miếu</option>
+                <option value="assets/images/culture-oldquarter.png">Phố cổ Hà Nội</option>
+                <option value="assets/images/food-pho.png">Phở Bò Hà Nội</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Đăng lên Góc Check-in (+20 điểm)</button>
+            <button type="button" class="btn btn-outline" id="cancelCheckinFormBtn">Hủy</button>
+          </div>
+        </form>
+
+        <div class="checkin-gallery" id="checkinGallery"></div>
+      </div>
+    </section>
+
+    <!-- 12. HANOI EVENTS + ACTIVITY REGISTRATION FORM (Feature 14 + Rubric 7) -->
+    <section class="section section-tinted" id="events">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="events_eyebrow">Hanoi Events &amp; Đăng ký tham gia</span>
+          <h2 data-i18n="events_title">Lịch Sự kiện Văn hóa &amp; Form Đăng ký Hoạt động</h2>
+          <p class="section-lead" data-i18n="events_lead">
+            Cập nhật workshop làng nghề, triển lãm, tour đi bộ di sản và đăng ký tham gia trực tiếp ngay bên dưới.
+          </p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+
+        <!-- Activity Registration Form (Rubric 7) -->
+        <div class="registration-wrapper card-surface" id="activity-register" data-reveal>
+          <div class="reg-intro">
+            <span class="eyebrow">Đăng ký Hoạt động Trải nghiệm</span>
+            <h3>Form Đăng ký Tham gia Sự kiện HanoiVerse</h3>
+            <p>
+              Điền thông tin bên cạnh để giữ chỗ tham gia các hoạt động trải nghiệm văn hóa dành riêng cho sinh viên (Photowalk, Workshop Gốm Bát Tràng, Đêm Văn Miếu, Food Tour, Săn Kho Báu). Hệ thống sẽ cấp mã xác nhận tham gia ngay lập tức.
+            </p>
+            <div class="reg-perks">
+              <div>✓ Miễn phí hoặc trợ giá đặc biệt khi có thẻ sinh viên</div>
+              <div>✓ Nhận bản đồ số &amp; mã QR check-in riêng của sự kiện</div>
+              <div>✓ Cộng +50 điểm Hộ chiếu Hà Nội khi xác nhận tham gia</div>
+            </div>
+            <div id="registeredListBox" class="registered-list-box"></div>
+          </div>
+
+          <form class="reg-form" id="activityRegisterForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="regName">Họ và tên sinh viên *</label>
+                <input type="text" id="regName" class="input-field" placeholder="VD: Nguyễn Văn An" required />
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email sinh viên / cá nhân *</label>
+                <input type="email" id="regEmail" class="input-field" placeholder="an.nv@sv.edu.vn" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="regPhone">Số điện thoại / Zalo *</label>
+                <input type="tel" id="regPhone" class="input-field" placeholder="09xx xxx xxx" required />
+              </div>
+              <div class="form-group">
+                <label for="regSchool">Trường đại học / Đơn vị *</label>
+                <input type="text" id="regSchool" class="input-field" placeholder="VD: ĐH Quốc gia Hà Nội" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="regEventSelect">Chọn hoạt động muốn tham gia *</label>
+                <select id="regEventSelect" class="input-field" required></select>
+              </div>
+              <div class="form-group">
+                <label for="regSlots">Số lượng người tham gia</label>
+                <select id="regSlots" class="input-field">
+                  <option value="1">1 người (Cá nhân)</option>
+                  <option value="2">2 người (Bạn đồng hành)</option>
+                  <option value="3">3–5 người (Nhóm sinh viên)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regNote">Mong muốn / Ghi chú thêm</label>
+              <textarea id="regNote" rows="2" class="input-field" placeholder="VD: Cần hỗ trợ ghép nhóm đi xe buýt, đăng ký kèm mượn máy ảnh..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Xác nhận Đăng ký Tham gia Hoạt động</button>
+
+            <div class="reg-confirmation hidden" id="regConfirmation"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. CUSTOMER / STUDENT REVIEWS & TESTIMONIALS (Rubric 8) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="rev_eyebrow">Đánh giá &amp; Phản hồi từ người dùng</span>
+          <h2 data-i18n="rev_title">Sinh viên nói gì về HanoiVerse?</h2>
+          <p class="section-lead" data-i18n="rev_lead">
+            Những chia sẻ thực tế từ các bạn sinh viên, thành viên CLB văn hóa và giảng viên đồng hành cùng nền tảng.
+          </p>
+        </div>
+
+        <div class="rating-summary-banner" data-reveal>
+          <div class="rating-big">
+            <strong id="avgRatingValue">4.8</strong>
+            <span>/ 5.0</span>
+          </div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-meta">
+            <strong id="totalReviewsCount">6 đánh giá xác thực</strong>
+            <span>Từ sinh viên các trường đại học tại Hà Nội &amp; toàn quốc</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <form class="review-form card-surface" id="reviewSubmitForm">
+          <h3>Gửi đánh giá &amp; phản hồi của bạn về HanoiVerse</h3>
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="revName">Họ tên *</label>
+              <input type="text" id="revName" class="input-field" placeholder="Tên của bạn" required />
+            </div>
+            <div class="form-group">
+              <label for="revRole">Vai trò / Trường *</label>
+              <input type="text" id="revRole" class="input-field" placeholder="VD: Sinh viên ĐH Hà Nội" required />
+            </div>
+            <div class="form-group">
+              <label for="revRating">Mức độ hài lòng</label>
+              <select id="revRating" class="input-field">
+                <option value="5">★★★★★ — Tuyệt vời (5/5)</option>
+                <option value="4">★★★★☆ — Rất hữu ích (4/5)</option>
+                <option value="3">★★★☆☆ — Khá tốt (3/5)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="revComment">Nhận xét chi tiết *</label>
+            <textarea id="revComment" rows="2" class="input-field" placeholder="Bạn ấn tượng nhất với tính năng nào của HanoiVerse?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary">Gửi phản hồi ngay</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 14. CONTACT CHANNELS & NEWSLETTER (Rubric 5) -->
+    <section class="section section-tinted" id="contact">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow" data-i18n="contact_eyebrow">Thông tin liên lạc &amp; Kết nối</span>
+          <h2 data-i18n="contact_title">Liên hệ Đội ngũ HanoiVerse</h2>
+          <p class="section-lead" data-i18n="contact_lead">
+            Gửi câu hỏi, đề xuất di tích mới, đăng ký hợp tác cùng CLB sinh viên hoặc nhận bản tin sự kiện văn hóa hàng tuần.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <div class="contact-cards">
+            <div class="contact-item card-surface">
+              <span class="c-icon">📞</span>
+              <div>
+                <strong>Hotline &amp; Zalo Hỗ trợ Sinh viên</strong>
+                <p><a href="tel:+842439876543">(+84) 24 3987 6543</a> · <a href="tel:+84987654321">0987 654 321</a></p>
+              </div>
+            </div>
+            <div class="contact-item card-surface">
+              <span class="c-icon">✉️</span>
+              <div>
+                <strong>Email Chính thức &amp; Hợp tác CLB</strong>
+                <p><a href="mailto:contact@hanoiverse.vn">contact@hanoiverse.vn</a> · <a href="mailto:clb@hanoiverse.vn">clb@hanoiverse.vn</a></p>
+              </div>
+            </div>
+            <div class="contact-item card-surface">
+              <span class="c-icon">📍</span>
+              <div>
+                <strong>Văn phòng Không gian Sáng tạo</strong>
+                <p>Số 19 Hàng Đào, Quận Hoàn Kiếm, Thành phố Hà Nội</p>
+              </div>
+            </div>
+            <div class="contact-item card-surface">
+              <span class="c-icon">🕒</span>
+              <div>
+                <strong>Giờ trực hỗ trợ</strong>
+                <p>Thứ 2 – Chủ Nhật · 08:00 – 21:00 (GMT+7)</p>
+              </div>
+            </div>
+            <div class="social-bar card-surface">
+              <strong>Mạng xã hội &amp; Chia sẻ cộng đồng:</strong>
+              <div class="social-links">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-forms-col">
+            <form class="card-surface contact-msg-form" id="contactMessageForm">
+              <h3>Gửi tin nhắn hoặc Đóng góp nội dung</h3>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cName">Tên của bạn</label>
+                  <input type="text" id="cName" class="input-field" placeholder="Họ tên" required />
+                </div>
+                <div class="form-group">
+                  <label for="cEmail">Email liên hệ</label>
+                  <input type="email" id="cEmail" class="input-field" placeholder="ban@email.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cTopic">Chủ đề</label>
+                <select id="cTopic" class="input-field">
+                  <option value="Hỏi đáp sinh viên">Hỏi đáp thông tin tham quan</option>
+                  <option value="Đóng góp bài viết">Đóng góp bài viết / ảnh di sản</option>
+                  <option value="Hợp tác CLB">Hợp tác CLB &amp; Trường Đại học</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cMsg">Nội dung</label>
+                <textarea id="cMsg" rows="3" class="input-field" placeholder="Nhập câu hỏi hoặc đề xuất của bạn..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Gửi lời nhắn tới HanoiVerse</button>
+            </form>
+
+            <form class="card-surface newsletter-box" id="newsletterForm">
+              <h3>Đăng ký nhận Bản tin Văn hóa Hà Nội</h3>
+              <p>Cập nhật sự kiện cuối tuần, triển lãm miễn phí và câu chuyện mới mỗi sáng thứ Sáu.</p>
+              <div class="newsletter-row">
+                <input type="email" id="newsletterEmail" class="input-field" placeholder="Nhập email nhận bản tin..." required />
+                <button type="submit" class="btn btn-secondary">Theo dõi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH PROMINENT LOGO & SLOGAN -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="HanoiVerse Logo" width="68" height="68" />
+        <div>
+          <div class="footer-brand-name">HanoiVerse</div>
+          <div class="footer-slogan" data-i18n="brand_slogan">Chạm vào Nghìn Năm — Khám phá Hà Nội theo cách của bạn</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#team">Thành viên</a>
+        <a href="#video-showcase">Video</a>
+        <a href="#library">Thư viện 6 chủ đề</a>
+        <a href="#food-map">Ẩm thực &amp; Bản đồ</a>
+        <a href="#interactive">Mystery &amp; Hộ chiếu</a>
+        <a href="#activity-register">Đăng ký hoạt động</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 HanoiVerse — Dự án Không gian khám phá văn hóa Hà Nội cho sinh viên.</span>
+        <span>Hotline: (+84) 24 3987 6543 · Email: contact@hanoiverse.vn</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ARTICLE / DISH DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Đóng">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- AUTH & PROFILE MODAL (Feature 11) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Đóng">✕</button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top hidden" id="backToTopBtn" aria-label="Lên đầu trang">↑</button>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="HanoiVerse Logo">
+  <defs>
+    <linearGradient id="hvGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6BA5E" />
+      <stop offset="50%" stop-color="#C9922E" />
+      <stop offset="100%" stop-color="#9B6A14" />
+    </linearGradient>
+    <linearGradient id="hvCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8292F" />
+      <stop offset="100%" stop-color="#7A1519" />
+    </linearGradient>
+  </defs>
+  <!-- Outer digital orbit ring -->
+  <circle cx="60" cy="60" r="56" fill="none" stroke="url(#hvGold)" stroke-width="2" stroke-dasharray="10 6" opacity="0.75" />
+  <circle cx="106" cy="29" r="3.5" fill="#C9922E" />
+  <circle cx="14" cy="91" r="3.5" fill="#1D5B57" />
+
+  <!-- Heritage lacquer medallion -->
+  <circle cx="60" cy="60" r="48" fill="url(#hvCrimson)" stroke="url(#hvGold)" stroke-width="3.5" />
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#F6E5B8" stroke-width="1" opacity="0.55" />
+
+  <!-- Khue Van Cac upper tiered roof -->
+  <path d="M31 44 Q46 42 60 30 Q74 42 89 44 L84 48 L36 48 Z" fill="url(#hvGold)" />
+  <path d="M24 53 Q42 51 60 44 Q78 51 96 53 L91 57 L29 57 Z" fill="#FAF6EE" />
+  <!-- Upper pavilion columns & rail -->
+  <rect x="38" y="48" width="44" height="3.5" rx="1" fill="#F6E5B8" />
+  <rect x="36" y="57" width="48" height="23" rx="2" fill="#7A1519" stroke="url(#hvGold)" stroke-width="1.8" />
+
+  <!-- Circular Khue Van window & 8 radiant sunbeams -->
+  <circle cx="60" cy="68.5" r="9.5" fill="#FAF6EE" stroke="url(#hvGold)" stroke-width="2" />
+  <circle cx="60" cy="68.5" r="3.6" fill="#9E1F24" />
+  <g stroke="#9E1F24" stroke-width="1.5" stroke-linecap="round">
+    <line x1="60" y1="60.2" x2="60" y2="63.5" />
+    <line x1="60" y1="73.5" x2="60" y2="76.8" />
+    <line x1="51.7" y1="68.5" x2="55" y2="68.5" />
+    <line x1="65" y1="68.5" x2="68.3" y2="68.5" />
+    <line x1="54.2" y1="62.7" x2="56.5" y2="65" />
+    <line x1="63.5" y1="72" x2="65.8" y2="74.3" />
+    <line x1="65.8" y1="62.7" x2="63.5" y2="65" />
+    <line x1="56.5" y1="72" x2="54.2" y2="74.3" />
+  </g>
+
+  <!-- Base terrace & subtle verse-wave -->
+  <rect x="32" y="80" width="56" height="4.5" rx="1.5" fill="url(#hvGold)" />
+  <path d="M36 90 Q48 86 60 90 T84 90" fill="none" stroke="#F6E5B8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+</svg>
